@@ -1,0 +1,185 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ---------------------------------------------------------------------
+   Design tokens — calm, minimal, premium SaaS palette (spec section 38).
+   Light backgrounds, restrained accent color, soft shadows, generous
+   radius. Values are OKLCH for perceptually even light/dark pairs.
+   ------------------------------------------------------------------- */
+:root {
+  --radius: 0.75rem;
+
+  --background: oklch(0.99 0.002 247);
+  --foreground: oklch(0.18 0.014 252);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.014 252);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.014 252);
+
+  /* Deep indigo — a single restrained accent used sparingly */
+  --primary: oklch(0.4 0.15 264);
+  --primary-foreground: oklch(0.98 0.005 264);
+
+  --secondary: oklch(0.96 0.006 252);
+  --secondary-foreground: oklch(0.22 0.02 252);
+
+  --muted: oklch(0.96 0.006 252);
+  --muted-foreground: oklch(0.5 0.02 252);
+
+  --accent: oklch(0.94 0.02 264);
+  --accent-foreground: oklch(0.3 0.08 264);
+
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(0.98 0.005 25);
+
+  --success: oklch(0.6 0.14 152);
+  --success-foreground: oklch(0.98 0.02 152);
+
+  --warning: oklch(0.72 0.15 70);
+  --warning-foreground: oklch(0.2 0.02 70);
+
+  --border: oklch(0.91 0.006 252);
+  --input: oklch(0.91 0.006 252);
+  --ring: oklch(0.4 0.15 264 / 0.5);
+
+  /* IELTS skill-score identity colors — validated categorical palette
+     (dataviz skill: slots 1/2/3/4, worst adjacent CVD ΔE 9.1, normal-vision
+     ΔE 22.9 @ light). Used only as icon/dot accents + chart series, never as
+     text color (relief rule: pair with visible labels, not hue alone). */
+  --band-fluency: #2a78d6;       /* categorical slot 1 — blue */
+  --band-lexical: #1baf7a;       /* categorical slot 3 — aqua */
+  --band-grammar: #eb6834;       /* categorical slot 2 — orange */
+  --band-pronunciation: #eda100; /* categorical slot 4 — yellow */
+
+  /* Status palette (fixed — never themed) */
+  --status-good: #0ca30c;
+  --status-warning: #fab219;
+  --status-serious: #ec835a;
+  --status-critical: #d03b3b;
+
+  /* Sequential ramp (single hue, blue, light->dark) for trend charts */
+  --chart-sequential: #2a78d6;
+  --chart-grid: #e1e0d9;
+  --chart-baseline: #c3c2b7;
+}
+
+.dark {
+  --background: oklch(0.16 0.012 252);
+  --foreground: oklch(0.94 0.006 252);
+
+  --card: oklch(0.2 0.012 252);
+  --card-foreground: oklch(0.94 0.006 252);
+
+  --popover: oklch(0.2 0.012 252);
+  --popover-foreground: oklch(0.94 0.006 252);
+
+  --primary: oklch(0.72 0.13 264);
+  --primary-foreground: oklch(0.16 0.02 264);
+
+  --secondary: oklch(0.25 0.012 252);
+  --secondary-foreground: oklch(0.9 0.006 252);
+
+  --muted: oklch(0.25 0.012 252);
+  --muted-foreground: oklch(0.64 0.014 252);
+
+  --accent: oklch(0.28 0.03 264);
+  --accent-foreground: oklch(0.85 0.03 264);
+
+  --destructive: oklch(0.65 0.2 25);
+  --destructive-foreground: oklch(0.98 0.005 25);
+
+  --success: oklch(0.65 0.14 152);
+  --success-foreground: oklch(0.16 0.02 152);
+
+  --warning: oklch(0.75 0.15 70);
+  --warning-foreground: oklch(0.18 0.02 70);
+
+  --border: oklch(0.3 0.012 252);
+  --input: oklch(0.3 0.012 252);
+  --ring: oklch(0.72 0.13 264 / 0.5);
+
+  --band-fluency: #3987e5;
+  --band-lexical: #199e70;
+  --band-grammar: #d95926;
+  --band-pronunciation: #c98500;
+
+  --status-good: #0ca30c;
+  --status-warning: #fab219;
+  --status-serious: #ec835a;
+  --status-critical: #d03b3b;
+
+  --chart-sequential: #3987e5;
+  --chart-grid: #2c2c2a;
+  --chart-baseline: #383835;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-band-fluency: var(--band-fluency);
+  --color-band-lexical: var(--band-lexical);
+  --color-band-grammar: var(--band-grammar);
+  --color-band-pronunciation: var(--band-pronunciation);
+  --color-status-good: var(--status-good);
+  --color-status-warning: var(--status-warning);
+  --color-status-serious: var(--status-serious);
+  --color-status-critical: var(--status-critical);
+  --color-chart-sequential: var(--chart-sequential);
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-baseline: var(--chart-baseline);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+}
+
+@layer utilities {
+  .card-shadow {
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.04), 0 1px 8px -2px rgb(0 0 0 / 0.06);
+  }
+  .dark .card-shadow {
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 1px 8px -2px rgb(0 0 0 / 0.4);
+  }
+}
